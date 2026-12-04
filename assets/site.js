@@ -35,10 +35,27 @@
     applyProjectFilter("all");
   }
 
+  // Live Dubai time in the header
+  var clock = document.getElementById("clock-time");
+  if (clock && window.Intl) {
+    var fmt = new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Dubai", hour:"2-digit", minute:"2-digit"});
+    function tick(){ clock.textContent = fmt.format(new Date()); }
+    tick(); setInterval(tick, 15000);
+  }
+
+  // Endless client marquee: repeat the list once, hidden from screen readers
+  document.querySelectorAll(".marquee-track").forEach(function(track){
+    var list = track.querySelector("ul");
+    if (!list) return;
+    var copy = list.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    track.appendChild(copy);
+  });
+
   // Gentle reveal for content below the fold
   if (!REDUCE && "IntersectionObserver" in window) {
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); }, {rootMargin:"0px 0px -6% 0px"});
-    document.querySelectorAll(".head, .result, .card, .service, .steps li, .about > *, .faq, .repos, .prose > *").forEach(function(el){
+    document.querySelectorAll(".head, .card, .outcome-row, .service-row, .steps li, .about > *, .timeline li, .faq, .prose > *, .contact .wrap > *").forEach(function(el){
       if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add("rv"); io.observe(el); }
     });
   }
