@@ -103,22 +103,22 @@ ul,ol{margin:0;padding:0}
 @media (max-width:820px){.head{grid-template-columns:1fr}}
 
 /* Hero */
-.hero{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(48px,7vw,96px) clamp(72px,9vw,120px)}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(36px,5vw,64px) clamp(64px,8vw,104px)}
 .hero::before{content:"";position:absolute;z-index:-1;width:min(900px,120vw);aspect-ratio:1;right:-26%;top:-30%;border-radius:50%;background:radial-gradient(circle,rgba(194,90,26,.42) 0%,transparent 55%);filter:blur(20px);pointer-events:none}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(36px,6vw,88px);align-items:end}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(36px,6vw,88px);align-items:center}
 .status{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-size:.84rem;font-weight:500}
 .status i{position:relative;width:8px;height:8px;border-radius:50%;background:var(--ok)}
 .status i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--ok);animation:ping 2.2s ease-out infinite}
 @keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2);opacity:0}}
-.hero h1{margin-top:28px;font-size:clamp(3rem,7.4vw,7rem);letter-spacing:-.065em;line-height:.93;max-width:12ch}
+.hero h1{margin-top:24px;font-size:clamp(2.6rem,4.8vw,4.9rem);letter-spacing:-.055em;line-height:.98;max-width:14ch}
 .hero h1 .kicker{display:flex;font-family:var(--font);font-size:.78rem;line-height:1.4;letter-spacing:.16em;margin-bottom:22px}
 .hero h1 em{font-size:1.06em;letter-spacing:-.02em}
-.hero .lead{margin-top:28px;font-size:clamp(1.05rem,1.4vw,1.2rem);color:var(--muted);max-width:50ch;line-height:1.75}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.hero .facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;list-style:none}
+.hero .lead{margin-top:22px;font-size:clamp(1.05rem,1.4vw,1.2rem);color:var(--muted);max-width:50ch;line-height:1.75}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;list-style:none}
 .hero .facts li{display:flex;align-items:center;gap:8px}
 .hero .facts svg{width:16px;height:16px;color:var(--accent)}
-.portrait{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;max-width:100%;background:linear-gradient(170deg,#7A2A0C 0%,#3A1004 72%);border:1px solid var(--line)}
+.portrait{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;max-width:100%;width:min(100%,440px,calc((100vh - 150px) * .8));justify-self:end;background:linear-gradient(170deg,#7A2A0C 0%,#3A1004 72%);border:1px solid var(--line)}
 .portrait::before{content:"";position:absolute;width:86%;aspect-ratio:1;border-radius:50%;left:7%;top:10%;background:radial-gradient(circle,rgba(194,90,26,.55),transparent 70%)}
 .portrait img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:94%;width:auto;max-width:none;filter:sepia(.35) saturate(.8) contrast(1.05);transition:filter .6s}
 .portrait:hover img{filter:none}
@@ -127,7 +127,7 @@ ul,ol{margin:0;padding:0}
 .portrait .tag span{color:var(--muted)}
 .portrait .tag i{width:38px;height:38px;border-radius:50%;background:var(--grad);color:#FDF8F3;display:grid;place-items:center;flex:none}
 .portrait .tag svg{width:19px;height:19px}
-.scroll-cue{display:inline-flex;align-items:center;gap:10px;margin-top:40px;color:var(--muted);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
+.scroll-cue{display:inline-flex;align-items:center;gap:10px;margin-top:28px;color:var(--muted);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
 .scroll-cue span{width:1px;height:38px;background:linear-gradient(var(--accent),transparent);animation:drip 2s ease-in-out infinite;transform-origin:top}
 @keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 @media (max-width:900px){.hero .wrap{grid-template-columns:1fr;align-items:start}.portrait{max-width:380px;width:100%}.scroll-cue{display:none}}
